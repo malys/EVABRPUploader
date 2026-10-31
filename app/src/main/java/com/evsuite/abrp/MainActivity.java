@@ -277,6 +277,10 @@ public class MainActivity extends AppCompatActivity {
                 .setView(content)
                 .create();
         content.<MaterialButton>findViewById(R.id.about_close).setOnClickListener(v -> dialog.dismiss());
+        // The stored credentials are masked out of the log before it leaves the car.
+        content.findViewById(R.id.about_send_diagnostic).setOnClickListener(v ->
+                DiagnosticSender.ask(this, "EVABRPUploader", java.util.Arrays.asList(
+                        savedApiKeyOrDefault(), securePrefs.getString(SecurePrefs.KEY_TOKEN, ""))));
         dialog.show();
         if (dialog.getWindow() != null) {
             dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
