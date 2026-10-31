@@ -6,6 +6,19 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-10-31
+
+### Added
+
+- **About → Send diagnostic.** This app's own log (logcat for its process, stamped in seconds
+  since boot) posted to the driver's HTTPS inbox in the EVSuite format, so `mise run inbox-pull`
+  unpacks it with the others. The address is shown before every send. The stored ABRP API key
+  and user token are masked out of the log, as is any `token=` / `api_key=` value.
+
+### Changed
+
+- Tracks EVHardware b6c53c1 (`DiagnosticInbox`).
+
 ### Fixed
 
 - **Every upload refused with HTTP 400 when SOC cannot be read** (reported on SWI69 R45).
