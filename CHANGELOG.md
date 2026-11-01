@@ -6,6 +6,13 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [2.3.2] - 2026-11-01
+
+### Changed
+
+- **Smaller APK.** Unused resources are dropped from the release build: 2.2 MB instead of
+  2.9 MB.
+
 ## [2.3.1] - 2026-10-31
 
 ### Fixed
