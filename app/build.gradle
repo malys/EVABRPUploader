@@ -82,6 +82,7 @@ android {
             // reflection, so proguard-rules.pro must keep those targets; a release build
             // needs an on-vehicle check of the car reads before it ships.
             minifyEnabled true
+            shrinkResources true
             if (platformSigning != null) signingConfig platformSigning
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
