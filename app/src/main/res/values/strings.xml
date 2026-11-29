@@ -88,6 +88,9 @@
     <string name="about_close">Close</string>
     <string name="diag_send">Send to server</string>
     <string name="diag_send_message">The app log goes to this address, over HTTPS. Nothing else is sent.</string>
+    <string name="diag_usb">USB stick</string>
+    <string name="diag_usb_ok">Log saved: %1$s</string>
+    <string name="diag_usb_none">No USB stick took the log.</string>
     <string name="diag_send_confirm">Send</string>
     <string name="diag_send_refused">Address refused: %1$s</string>
     <string name="diag_send_ok">Log sent</string>
