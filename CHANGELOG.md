@@ -6,6 +6,18 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-11-29
+
+### Added
+
+- **Log to USB stick.** "Send to server" gains a USB stick button: the same log, written to the
+  stick's root or this app's folder on it.
+
+### Fixed
+
+- **No retry storm.** After three failed uploads in a row, at most one try every 2 min until one
+  succeeds.
+
 ## [2.3.2] - 2026-11-01
 
 ### Changed
