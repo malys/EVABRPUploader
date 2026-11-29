@@ -6,6 +6,13 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [2.4.1] - 2026-11-29
+
+### Fixed
+
+- **The log lands at the USB stick's root.** "USB stick" writes where the driver looks for it,
+  not in this app's folder on the stick (WRITE_MEDIA_STORAGE, held by the platform-signed build).
+
 ## [2.4.0] - 2026-11-29
 
 ### Added
