@@ -26,3 +26,9 @@ android.car.permission.CAR_MILEAGE
 android.car.permission.CAR_TIRES
 # Read-only nominal EV battery capacity telemetry; unreadable values are omitted.
 android.car.permission.CAR_INFO
+
+# --- Log to USB stick (2026-11-29, owner choice) ---
+# Signature-level. Lets "USB stick" in Send to server write the log at the stick's root, where
+# the driver looks for it (as MG4Link does). Write-only use, one text file per tap, no read of
+# the stick. Without it the log goes to this app's folder on the stick.
+android.permission.WRITE_MEDIA_STORAGE
