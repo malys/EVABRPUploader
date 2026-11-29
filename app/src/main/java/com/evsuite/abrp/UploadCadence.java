@@ -32,6 +32,22 @@ final class UploadCadence {
     static boolean shouldUpload(long nowMs, long lastUploadMs,
                                 Boolean parked, Boolean charging, Integer socPercent,
                                 boolean stateChanged, UploadSettings settings) {
+        return shouldUpload(nowMs, lastUploadMs, parked, charging, socPercent, stateChanged, settings, 0);
+    }
+
+    /**
+     * After this many failed uploads in a row, at most one try every {@link #BACKOFF_MS}: a
+     * refused token or a dead server answers the same every 15 s (as MG4Link's AbrpUploader).
+     */
+    static final int FAILURES_FOR_BACKOFF = 3;
+    static final long BACKOFF_MS = 120_000L;
+
+    static boolean shouldUpload(long nowMs, long lastUploadMs,
+                                Boolean parked, Boolean charging, Integer socPercent,
+                                boolean stateChanged, UploadSettings settings, int failures) {
+        if (failures >= FAILURES_FOR_BACKOFF && lastUploadMs > 0L && nowMs - lastUploadMs < BACKOFF_MS) {
+            return false;
+        }
         // Never uploaded yet: send immediately so ABRP sees the car come online.
         if (lastUploadMs <= 0L) return true;
 

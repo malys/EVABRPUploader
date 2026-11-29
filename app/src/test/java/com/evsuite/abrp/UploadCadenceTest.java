@@ -155,4 +155,14 @@ public class UploadCadenceTest {
         }
         return uploads;
     }
+
+    @Test
+    public void threeFailuresInARowSlowTheTriesToTwoMinutes() {
+        long last = 1_000_000L;
+        UploadSettings fast = settings(15, false, 20);
+        // Driving, 15 s due: two failures still try, the third holds back.
+        assertTrue(UploadCadence.shouldUpload(last + 20_000L, last, false, false, 50, false, fast, 2));
+        assertFalse(UploadCadence.shouldUpload(last + 20_000L, last, false, false, 50, false, fast, 3));
+        assertTrue(UploadCadence.shouldUpload(last + UploadCadence.BACKOFF_MS, last, false, false, 50, false, fast, 3));
+    }
 }

@@ -369,7 +369,7 @@ public class AbrpUploadService extends Service {
         // Cadence is measured on ATTEMPTS, not successes: keying it on the last success
         // would retry every tick while offline, which is exactly when saving power matters.
         if (!UploadCadence.shouldUpload(System.currentTimeMillis(), lastUploadAttemptMs,
-                parked, charging, soc, stateChanged, settings)) {
+                parked, charging, soc, stateChanged, settings, uploadLog.consecutiveFailures())) {
             return;
         }
         lastUploadAttemptMs = System.currentTimeMillis();
